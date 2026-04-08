@@ -7,13 +7,6 @@
 Smart management system for badminton communities
 </p>
 
-<p align="center">
-<a href="#"><img src="https://img.shields.io/badge/build-passing-brightgreen" alt="Build Status"></a>
-<a href="#"><img src="https://img.shields.io/github/stars/your-username/your-repo" alt="Stars"></a>
-<a href="#"><img src="https://img.shields.io/github/license/your-username/your-repo" alt="License"></a>
-</p>
-
----
 
 ## About Badminton Club Admin System
 
@@ -72,15 +65,3 @@ This system solves all of those problems in one platform.
 
 ---
 
-## Installation
-
-```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
-
-composer install
-cp .env.example .env
-php artisan key:generate
-
-php artisan migrate
-php artisan serve
