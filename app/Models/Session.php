@@ -17,10 +17,12 @@ class Session extends Model
         'scoring_target',
         'per_visit_fee',
         'notes',
+        'pending_pairs',
     ];
 
     protected $casts = [
         'session_date' => 'date',
+        'pending_pairs' => 'array',
     ];
 
     public function attendances(): HasMany

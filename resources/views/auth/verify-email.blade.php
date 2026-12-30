@@ -9,7 +9,7 @@
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-6 font-medium text-sm text-green-600">
+        <div class="mb-6 font-medium text-sm text-court-600">
             {{ __('A new verification link has been sent to the email address you provided during registration.') }}
         </div>
     @endif
@@ -28,7 +28,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <button type="submit" class="text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <button type="submit" class="text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500">
                 {{ __('Log Out') }}
             </button>
         </form>

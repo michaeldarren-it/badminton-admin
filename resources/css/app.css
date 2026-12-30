@@ -1,3 +1,45 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :focus-visible {
+        @apply outline-none ring-2 ring-court-500 ring-offset-2;
+    }
+
+    [type='text'], [type='email'], [type='password'], [type='number'], [type='date'],
+    [type='month'], [type='tel'], [type='search'], select, textarea {
+        @apply border-gray-300 focus:border-court-600 focus:ring-court-600;
+    }
+
+    /* Keeps the text clear of the arrow, whatever padding a page sets. */
+    select { padding-right: 2.5rem !important; }
+
+    [type='checkbox'], [type='radio'] {
+        @apply border-gray-400 text-court-600 focus:ring-court-600;
+    }
+
+    /* Page titles, set in the header slot of every page. */
+    .page-header h1, .page-header h2 {
+        @apply font-display text-2xl font-normal text-gray-900 sm:text-3xl;
+    }
+
+    td, .tabular { font-variant-numeric: tabular-nums; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after { transition-duration: 0.01ms !important; }
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+    }
+    .btn-court { @apply bg-court-600 text-white hover:bg-court-700; }
+    .btn-ink { @apply bg-gray-900 text-white hover:bg-gray-700; }
+    .btn-line { @apply border border-gray-300 bg-white text-gray-800 hover:border-gray-500; }
+    .btn-danger { @apply text-hore-600 hover:bg-hore-50; }
+
+    .panel { @apply rounded-lg border border-gray-200 bg-white; }
+    .panel-title { @apply text-base font-semibold text-gray-900; }
+}

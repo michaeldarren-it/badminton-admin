@@ -1,152 +1,51 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Sesi Bermain') }}
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2>Sesi bermain</h2>
+            <a href="{{ route('sessions.create') }}" class="btn btn-court"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Buat sesi</a>
+        </div>
     </x-slot>
 
     <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm ring-1 ring-gray-100 rounded-2xl overflow-hidden">
-                <div class="p-5 sm:p-6">
-                    @if (session('success'))
-                        <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl">
-                            {{ session('success') }}
-                        </div>
-                    @endif
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @if (session('success'))
+                <p role="status" class="mb-6 rounded-md bg-court-100 px-4 py-3 text-sm font-medium text-court-800">{{ session('success') }}</p>
+            @endif
 
-                    <div class="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-6">
-                        <h3 class="text-lg font-medium text-gray-900">Daftar Sesi Bermain</h3>
-                        <a href="{{ route('sessions.create') }}" 
-                           class="inline-flex items-center justify-center px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-sm font-medium">
-                            Buat Sesi Baru
+            <ul class="panel divide-y divide-gray-100">
+                @forelse($sessions as $session)
+                    <li class="flex flex-wrap items-center gap-x-6 gap-y-3 p-4 sm:px-5">
+                        <a href="{{ route('sessions.show', $session) }}" class="group flex min-w-0 flex-1 basis-64 items-center gap-4">
+                            <x-date-block :date="$session->session_date" />
+                            <span class="min-w-0">
+                                <span class="block truncate font-semibold group-hover:underline">{{ $session->location }}</span>
+                                <span class="block text-sm text-gray-500">{{ $session->session_date->format('Y') }}{{ $session->session_date->isToday() ? ', hari ini' : '' }}</span>
+                            </span>
                         </a>
-                    </div>
-
-                    <div class="sm:hidden">
-                        <div class="divide-y divide-gray-100">
-                            @forelse($sessions as $session)
-                                <div class="py-4">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <div class="min-w-0">
-                                            <div class="text-sm font-semibold text-gray-900">{{ $session->session_date->format('d M Y') }}</div>
-                                            <div class="mt-1 text-sm text-gray-700 truncate">{{ $session->location }}</div>
-                                            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-600">
-                                                <span class="inline-flex items-center px-2 py-1 rounded-full bg-gray-100 text-gray-700">
-                                                    {{ $session->courts_count }} Lapangan
-                                                </span>
-                                                <span class="inline-flex items-center px-2 py-1 rounded-full bg-gray-100 text-gray-700">
-                                                    {{ $session->attendances->count() }} Pemain
-                                                </span>
-                                                <span class="inline-flex items-center px-2 py-1 rounded-full bg-gray-100 text-gray-700">
-                                                    {{ $session->matches->count() }} Match
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="shrink-0 flex flex-col items-end gap-2">
-                                            <a href="{{ route('sessions.show', $session) }}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                                                Detail
-                                            </a>
-                                            <div class="flex items-center gap-3">
-                                                <a href="{{ route('sessions.edit', $session) }}" class="text-amber-600 hover:text-amber-800 text-sm font-medium">
-                                                    Edit
-                                                </a>
-                                                <form action="{{ route('sessions.destroy', $session) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi ini?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-medium">
-                                                        Hapus
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <dl class="tabular grid flex-1 basis-60 grid-cols-3 text-sm">
+                            @foreach(['Lapangan' => $session->courts_count, 'Pemain' => $session->attendances->count(), 'Match' => $session->matches->count()] as $label => $count)
+                                <div>
+                                    <dt class="text-xs text-gray-500">{{ $label }}</dt>
+                                    <dd class="font-semibold">{{ $count }}</dd>
                                 </div>
-                            @empty
-                                <div class="py-10 text-center text-gray-500">
-                                    Belum ada sesi bermain
-                                </div>
-                            @endforelse
+                            @endforeach
+                        </dl>
+                        <div class="flex items-center gap-1">
+                            <a href="{{ route('sessions.show', $session) }}" class="btn btn-line">Detail</a>
+                            <a href="{{ route('sessions.edit', $session) }}" class="btn text-gray-700 hover:bg-gray-100">Edit</a>
+                            <form action="{{ route('sessions.destroy', $session) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                            </form>
                         </div>
-                    </div>
+                    </li>
+                @empty
+                    <li class="p-12 text-center text-gray-600">Belum ada sesi bermain. Buat sesi pertama untuk mulai mendaftarkan pemain.</li>
+                @endforelse
+            </ul>
 
-                    <div class="hidden sm:block overflow-x-auto">
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Tanggal
-                                    </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Lokasi
-                                    </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Lapangan
-                                    </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Pemain
-                                    </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Pertandingan
-                                    </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Aksi
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                @forelse($sessions as $session)
-                                    <tr>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $session->session_date->format('d M Y') }}
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $session->location }}
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $session->courts_count }} Lapangan
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $session->attendances->count() }} Pemain
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $session->matches->count() }} Pertandingan
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <a href="{{ route('sessions.show', $session) }}" 
-                                               class="text-blue-600 hover:text-blue-800 mr-3">
-                                                Detail
-                                            </a>
-                                            <a href="{{ route('sessions.edit', $session) }}" 
-                                               class="text-amber-600 hover:text-amber-800 mr-3">
-                                                Edit
-                                            </a>
-                                            <form action="{{ route('sessions.destroy', $session) }}" method="POST" 
-                                                  class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi ini?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:text-red-900">
-                                                    Hapus
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="px-6 py-4 text-center text-gray-500">
-                                            Belum ada sesi bermain
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="mt-6">
-                        {{ $sessions->links() }}
-                    </div>
-                </div>
-            </div>
+            <div class="mt-6">{{ $sessions->links() }}</div>
         </div>
     </div>
 </x-app-layout>

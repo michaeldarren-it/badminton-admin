@@ -1,7 +1,7 @@
 <x-guest-layout>
     <!-- Session Status -->
     <div class="mb-6">
-        <h1 class="text-xl font-semibold text-gray-900">Masuk</h1>
+        <h1 class="font-display text-3xl text-gray-900">Masuk</h1>
         <p class="mt-1 text-sm text-gray-500">Gunakan akun admin untuk melanjutkan</p>
     </div>
 
@@ -32,20 +32,20 @@
         <!-- Remember Me -->
         <div class="block mt-5">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-court-600 shadow-sm focus:ring-court-500" name="remember">
+                <span class="ms-2 text-sm text-gray-600">{{ 'Ingat saya' }}</span>
             </label>
         </div>
 
         <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             @if (Route::has('password.request'))
-                <a class="text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a class="text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500" href="{{ route('password.request') }}">
+                    {{ 'Lupa password?' }}
                 </a>
             @endif
 
             <x-primary-button class="w-full sm:w-auto justify-center">
-                {{ __('Log in') }}
+                {{ 'Masuk' }}
             </x-primary-button>
         </div>
     </form>

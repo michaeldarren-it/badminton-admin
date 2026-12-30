@@ -14,6 +14,7 @@ class SessionAttendance extends Model
         'session_id',
         'player_id',
         'checked_in_at',
+        'has_arrived',
         'played_count',
         'last_played_at',
         'per_visit_fee_amount',
@@ -24,6 +25,7 @@ class SessionAttendance extends Model
     protected $casts = [
         'checked_in_at' => 'datetime',
         'last_played_at' => 'datetime',
+        'has_arrived' => 'boolean',
     ];
 
     public function session(): BelongsTo

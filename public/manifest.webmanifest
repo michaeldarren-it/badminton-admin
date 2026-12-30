@@ -5,7 +5,7 @@
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#16a34a",
+  "theme_color": "#121512",
   "description": "Badminton session admin (offline-friendly PWA)",
   "icons": [
     {

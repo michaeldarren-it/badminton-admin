@@ -35,7 +35,10 @@ class HomeController extends Controller
         $totalNonMembers = $totalPlayers - $totalMembers;
         
         $totalSessions = Session::count();
-        $activeSession = Session::whereDate('session_date', today())->first();
+        $activeSession = Session::with('attendances')->whereDate('session_date', today())->first();
+        $liveMatches = $activeSession
+            ? $activeSession->matches()->where('status', '!=', 'completed')->with('matchPlayers.player')->orderBy('court_no')->get()
+            : collect();
         
         $totalMatches = GameMatch::count();
         $todayMatches = GameMatch::whereDate('created_at', today())->count();
@@ -72,6 +75,7 @@ class HomeController extends Controller
             'totalNonMembers',
             'totalSessions',
             'activeSession',
+            'liveMatches',
             'totalMatches',
             'todayMatches',
             'totalIncome',

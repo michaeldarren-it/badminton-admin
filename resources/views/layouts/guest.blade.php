@@ -4,34 +4,28 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="theme-color" content="#0a7146">
 
         <title>{{ config('app.name', 'PB Hura Hore Admin') }}</title>
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|graduate:400&display=swap" rel="stylesheet">
 
-        <!-- Tailwind CSS -->
-        <script src="https://cdn.tailwindcss.com"></script>
-        
-        <!-- Custom CSS -->
-        <style>
-            .font-sans {
-                font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-            }
-        </style>
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-slate-50 text-slate-900">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center px-4 pt-10 sm:pt-0">
-            <div class="mb-8">
-                <a href="/">
-                    <img src="{{ asset('FINAL LOGO PB HURA HORE-01.jpg.jpeg') }}" alt="PB Hura Hore" class="w-32 h-auto mx-auto">
-                </a>
-            </div>
+    <body class="bg-white font-sans text-gray-900 antialiased">
+        <div class="grid min-h-screen grid-rows-[auto_1fr] lg:grid-cols-[1.2fr_1fr] lg:grid-rows-1">
+            <a href="/" class="relative flex h-60 items-center justify-center overflow-hidden bg-court-600 lg:h-auto">
+                <x-court-lines class="absolute left-1/2 top-1/2 w-[180%] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-12 sm:w-[125%] lg:w-[170%]" />
+                <img src="{{ asset('FINAL LOGO PB HURA HORE-01.jpg.jpeg') }}" alt="PB Hura Hore" width="320" height="320"
+                     class="relative h-48 w-48 rounded-full border-4 border-gray-900 bg-white object-contain p-2 lg:h-80 lg:w-80">
+            </a>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-6 bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden rounded-2xl">
-                {{ $slot }}
-            </div>
+            <main class="flex items-start justify-center px-6 py-10 lg:items-center">
+                <div class="w-full max-w-sm">
+                    {{ $slot }}
+                </div>
+            </main>
         </div>
     </body>
 </html>

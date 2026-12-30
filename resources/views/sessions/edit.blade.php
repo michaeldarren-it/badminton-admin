@@ -16,7 +16,7 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+            <div class="bg-white rounded-md shadow-sm border border-gray-100">
                 <form method="POST" action="{{ route('sessions.update', $session) }}">
                     @csrf
                     @method('PUT')
@@ -30,7 +30,7 @@
                         <!-- Session Date -->
                         <div>
                             <label for="session_date" class="block text-sm font-medium text-gray-700 mb-2">
-                                Tanggal Sesi <span class="text-red-500">*</span>
+                                Tanggal Sesi <span class="text-hore-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -42,18 +42,18 @@
                                        id="session_date"
                                        name="session_date" 
                                        value="{{ $session->session_date->format('Y-m-d') }}"
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        required>
                             </div>
                             @error('session_date')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Location -->
                         <div>
                             <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
-                                Lokasi <span class="text-red-500">*</span>
+                                Lokasi <span class="text-hore-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -67,18 +67,18 @@
                                        name="location" 
                                        value="{{ old('location', $session->location) }}"
                                        placeholder="Contoh: Lapangan PB Hura Hore"
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        required>
                             </div>
                             @error('location')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Courts Count -->
                         <div>
                             <label for="courts_count" class="block text-sm font-medium text-gray-700 mb-2">
-                                Jumlah Lapangan <span class="text-red-500">*</span>
+                                Jumlah Lapangan <span class="text-hore-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -92,11 +92,11 @@
                                        value="{{ old('courts_count', $session->courts_count) }}"
                                        min="1"
                                        placeholder="Contoh: 2"
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        required>
                             </div>
                             @error('courts_count')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -117,17 +117,17 @@
                                        value="{{ old('scoring_target', $session->scoring_target) }}"
                                        min="1"
                                        placeholder="Contoh: 21"
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500">
                             </div>
                             @error('scoring_target')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Per Visit Fee -->
                         <div>
                             <label for="per_visit_fee" class="block text-sm font-medium text-gray-700 mb-2">
-                                Biaya Per Kunjungan <span class="text-red-500">*</span>
+                                Biaya Per Kunjungan <span class="text-hore-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -141,11 +141,11 @@
                                        value="{{ old('per_visit_fee', $session->per_visit_fee) }}"
                                        min="0"
                                        placeholder="Contoh: 20000"
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        required>
                             </div>
                             @error('per_visit_fee')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -164,10 +164,10 @@
                                           name="notes" 
                                           rows="3"
                                           placeholder="Catatan tambahan tentang sesi ini..."
-                                          class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ old('notes', $session->notes) }}</textarea>
+                                          class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500">{{ old('notes', $session->notes) }}</textarea>
                             </div>
                             @error('notes')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -188,7 +188,7 @@
                                 <input type="text" 
                                        id="playerSearch"
                                        placeholder="Cari pemain..." 
-                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        onkeyup="filterPlayers()">
                             </div>
                         </div>
@@ -211,24 +211,24 @@
                                         $isCheckedIn = in_array($player->id, $checkedInPlayerIds);
                                     @endphp
                                     <div class="player-item" data-player-name="{{ strtolower($player->name) }}">
-                                        <label class="flex items-center p-2 {{ $isCheckedIn ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50' }} rounded-xl hover:bg-gray-100 cursor-pointer transition-colors">
+                                        <label class="flex items-center p-2 {{ $isCheckedIn ? 'bg-court-50 border border-court-200' : 'bg-gray-50' }} rounded-md hover:bg-gray-100 cursor-pointer transition-colors">
                                             <input type="checkbox" 
                                                    id="player_{{ $player->id }}"
                                                    name="player_ids[]" 
                                                    value="{{ $player->id }}"
                                                    {{ $isCheckedIn ? 'checked' : '' }}
-                                                   class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mr-2">
+                                                   class="w-4 h-4 text-court-600 border-gray-300 rounded focus:ring-court-500 mr-2">
                                             <div class="flex-1 min-w-0">
                                                 <span class="text-xs font-medium text-gray-800 truncate block">{{ $player->name }}</span>
                                                 <span class="text-xs text-gray-500">{{ $player->grade }}</span>
                                                 <div class="mt-1">
                                                     @if($player->is_member)
-                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-blue-100 text-blue-800">Member</span>
+                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-court-100 text-court-800">Member</span>
                                                     @else
-                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-orange-100 text-orange-800">Non-Member</span>
+                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-hura-100 text-hura-800">Non-Member</span>
                                                     @endif
                                                     @if($isCheckedIn)
-                                                        <span class="ml-1 px-1 py-0.5 text-xs rounded-full bg-green-100 text-green-800">Checked-in</span>
+                                                        <span class="ml-1 px-1 py-0.5 text-xs rounded-full bg-court-100 text-court-800">Checked-in</span>
                                                     @endif
                                                 </div>
                                             </div>
@@ -239,16 +239,16 @@
                         </div>
 
                         <!-- Selected Players Summary -->
-                        <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div class="mt-4 p-4 bg-court-50 rounded-lg border border-court-200">
                             <div class="flex items-center justify-between">
-                                <h4 class="text-sm font-medium text-blue-800">Pemain Dipilih: <span id="selectedCount">0</span></h4>
+                                <h4 class="text-sm font-medium text-court-800">Pemain Dipilih: <span id="selectedCount">0</span></h4>
                                 <button type="button" 
                                         onclick="clearAllPlayers()"
-                                        class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                                        class="text-sm text-court-600 hover:text-court-800 font-medium">
                                     Hapus Semua
                                 </button>
                             </div>
-                            <div id="selectedPlayersList" class="mt-2 text-sm text-blue-700">
+                            <div id="selectedPlayersList" class="mt-2 text-sm text-court-700">
                                 <!-- Selected players will be shown here -->
                             </div>
                         </div>
@@ -261,7 +261,7 @@
                             Batal
                         </a>
                         <button type="submit" 
-                                class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                                class="px-6 py-2 bg-court-600 text-white rounded-lg hover:bg-court-700 transition-colors flex items-center">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
@@ -355,7 +355,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const playerId = this.value;
             const playerItem = this.closest('.player-item');
             const playerName = playerItem.querySelector('.font-medium').textContent;
-            const isMember = playerItem.querySelector('.bg-blue-100') !== null;
+            const isMember = playerItem.querySelector('.bg-court-100') !== null;
             
             togglePlayer(playerId, playerName, isMember);
         });
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
             echo "        checkbox.checked = true;\n";
             echo "        const playerItem = checkbox.closest('.player-item');\n";
             echo "        const playerName = playerItem.querySelector('.font-medium').textContent;\n";
-            echo "        const isMember = playerItem.querySelector('.bg-blue-100') !== null;\n";
+            echo "        const isMember = playerItem.querySelector('.bg-court-100') !== null;\n";
             echo "        selectedPlayers.push({ id: id, name: playerName, is_member: isMember });\n";
             echo "    }\n";
             echo "});\n";
