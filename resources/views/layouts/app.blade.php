@@ -56,8 +56,12 @@
         <script>
         // Refresh CSRF token periodically to prevent page expired on mobile
         let csrfRefreshInterval;
+        let lastCsrfRefresh = Date.now();
         
         function refreshCsrfToken() {
+            // Focus and visibility events fire together
+            if (Date.now() - lastCsrfRefresh < 60000) return;
+            lastCsrfRefresh = Date.now();
             fetch('{{ route("login") }}', {
                 method: 'GET',
                 headers: {
@@ -112,6 +116,19 @@
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
+
+            // Ask the service worker to fetch pages before they are opened
+            const prepare = (link) => {
+                if (link && link.origin === location.origin && !link.hash && link.href !== location.href) {
+                    navigator.serviceWorker.controller?.postMessage({ prepare: link.href });
+                }
+            };
+            ['pointerover', 'touchstart', 'focusin'].forEach((type) =>
+                document.addEventListener(type, (e) => prepare(e.target.closest?.('a[href]')), { passive: true })
+            );
+            window.addEventListener('load', () => setTimeout(() => {
+                document.querySelectorAll('nav a[href]').forEach((a) => a.offsetWidth && prepare(a));
+            }, 300));
         }
         </script>
     </body>
