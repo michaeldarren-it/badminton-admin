@@ -3,25 +3,34 @@
 @tailwind utilities;
 
 @layer base {
+    html { color-scheme: dark; }
+
     :focus-visible {
         @apply outline-none ring-2 ring-court-500 ring-offset-2;
     }
 
     [type='text'], [type='email'], [type='password'], [type='number'], [type='date'],
     [type='month'], [type='tel'], [type='search'], select, textarea {
-        @apply border-gray-300 focus:border-court-600 focus:ring-court-600;
+        @apply bg-gray-50 text-gray-900 placeholder:text-gray-500 border-gray-300 focus:border-court-600 focus:ring-court-600;
     }
 
     /* Keeps the text clear of the arrow, whatever padding a page sets. */
     select { padding-right: 2.5rem !important; }
 
     [type='checkbox'], [type='radio'] {
-        @apply border-gray-400 text-court-600 focus:ring-court-600;
+        @apply bg-gray-50 border-gray-400 text-court-600 focus:ring-court-600;
     }
 
     /* Page titles, set in the header slot of every page. */
     .page-header h1, .page-header h2 {
-        @apply font-display text-2xl font-normal text-gray-900 sm:text-3xl;
+        @apply font-display text-4xl leading-none text-gray-900 sm:text-5xl;
+    }
+
+    .font-display { font-weight: 800; text-transform: uppercase; }
+
+    /* The tick on a filled mint box has to be black to be seen. */
+    [type='checkbox']:checked {
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
     }
 
     td, .tabular { font-variant-numeric: tabular-nums; }
@@ -33,13 +42,13 @@
 
 @layer components {
     .btn {
-        @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+        @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
     }
-    .btn-court { @apply bg-court-600 text-white hover:bg-court-700; }
-    .btn-ink { @apply bg-gray-900 text-white hover:bg-gray-700; }
-    .btn-line { @apply border border-gray-300 bg-white text-gray-800 hover:border-gray-500; }
-    .btn-danger { @apply text-hore-600 hover:bg-hore-50; }
+    .btn-court { @apply bg-court-600 text-black hover:bg-court-700; }
+    .btn-ink { @apply bg-gray-900 text-black hover:bg-gray-700; }
+    .btn-line { @apply border border-gray-300 bg-transparent text-gray-900 hover:border-gray-500; }
+    .btn-danger { @apply text-danger-600 hover:bg-danger-50; }
 
-    .panel { @apply rounded-lg border border-gray-200 bg-white; }
-    .panel-title { @apply text-base font-semibold text-gray-900; }
+    .panel { @apply rounded-xl border border-gray-200 bg-panel; }
+    .panel-title { @apply text-base font-bold text-gray-900; }
 }

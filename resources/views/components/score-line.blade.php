@@ -9,8 +9,8 @@
         @foreach($names(1) as $name)<span class="block truncate">{{ $name }}</span>@endforeach
     </span>
     <span class="flex gap-1 font-display text-lg">
-        <span class="flex h-10 w-10 items-center justify-center rounded bg-gray-900 text-hura-300">{{ $match->team1_score ?? '–' }}</span>
-        <span class="flex h-10 w-10 items-center justify-center rounded bg-gray-900 text-hore-300">{{ $match->team2_score ?? '–' }}</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded border border-gray-200 bg-black text-court-600">{{ $match->team1_score ?? '–' }}</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded border border-gray-200 bg-black text-gray-900">{{ $match->team2_score ?? '–' }}</span>
     </span>
     <span class="min-w-0 text-sm {{ $match->winner_team == 2 ? 'font-semibold' : 'text-gray-600' }}">
         @foreach($names(2) as $name)<span class="block truncate">{{ $name }}</span>@endforeach

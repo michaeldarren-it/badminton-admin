@@ -1,10 +1,10 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
-// Neutral ramp, shared by the "gray" and "slate" names already used in the views.
-const hall = {
-    50: '#f3f4f2', 100: '#e8eae7', 200: '#d8dbd6', 300: '#bcc1ba', 400: '#858c84',
-    500: '#646b64', 600: '#4b524c', 700: '#373d38', 800: '#232824', 900: '#121512',
+// ACE is a dark theme, so every ramp runs from dark (50) to light (900).
+const ink = {
+    50: '#161616', 100: '#1f1f1f', 200: '#2a2a2a', 300: '#3d3d3d', 400: '#7a7a7a',
+    500: '#8f8f8f', 600: '#b8b8b8', 700: '#d0d0d0', 800: '#e6e6e6', 900: '#f5f5f5',
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -19,26 +19,21 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-                display: ['Graduate', 'Rockwell', 'Georgia', 'serif'],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                display: ['"Barlow Condensed"', '"Arial Narrow"', ...defaultTheme.fontFamily.sans],
             },
+            ringOffsetColor: { DEFAULT: '#000' },
             colors: {
-                gray: hall,
-                slate: hall,
-                // The court mat: actions, links and "done".
+                gray: ink,
+                slate: ink,
+                panel: '#0d0d0d',
+                // ACE mint: actions, links, "done" and team 1. Team 2 is white.
                 court: {
-                    50: '#eaf6f0', 100: '#d0eadd', 200: '#a3d5bc', 300: '#6db994', 400: '#35986b',
-                    500: '#11804f', 600: '#0a7146', 700: '#075c39', 800: '#06492e', 900: '#053822',
+                    50: '#071f1b', 100: '#0a2e28', 200: '#0e4a40', 300: '#12705f', 400: '#00b89c',
+                    500: '#00f5d0', 600: '#00f5d0', 700: '#33f8dc', 800: '#7cfbe8',
                 },
-                // Club logo: "HURA" yellow is team 1, "HORE" red is team 2.
-                hura: {
-                    50: '#fff9e0', 100: '#fff0b3', 200: '#ffe475', 300: '#fad53b', 400: '#f2c40c',
-                    500: '#d9a900', 600: '#946f00', 700: '#745600', 800: '#5a4300',
-                },
-                hore: {
-                    50: '#fff0ef', 100: '#ffd9d6', 200: '#ffb3ae', 300: '#fb7a72', 400: '#ee3e36',
-                    500: '#dc1f1a', 600: '#c01612', 700: '#9c110e', 800: '#7c0f0d',
-                },
+                warn: { 50: '#241a05', 100: '#33250a', 200: '#5c4310', 400: '#fbbf24', 500: '#fbbf24', 700: '#fcd34d', 800: '#fde68a' },
+                danger: { 50: '#2a1015', 100: '#3a151c', 200: '#6b2531', 400: '#fb7185', 500: '#fb7185', 600: '#fb7185', 700: '#fda4af', 800: '#fecdd3' },
             },
         },
     },

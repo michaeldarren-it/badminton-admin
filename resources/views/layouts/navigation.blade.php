@@ -8,17 +8,17 @@
     ];
 @endphp
 
-<nav class="border-b-4 border-hura-400 bg-gray-900 text-white sm:sticky sm:top-0 sm:z-50">
+<nav class="border-b border-court-300 bg-black text-gray-900 sm:sticky sm:top-0 sm:z-50">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-3">
-            <img src="{{ asset('FINAL LOGO PB HURA HORE-01.jpg.jpeg') }}" alt="" width="44" height="44" class="h-11 w-11 rounded-full bg-white object-contain">
-            <span class="font-display text-lg sm:hidden lg:inline"><span class="text-hura-300">Hura</span> <span class="text-hore-300">Hore</span></span>
+            <img src="{{ asset('icons/ace-mark.png') }}" alt="ACE" width="609" height="640" class="h-11 w-auto">
+            <span class="text-sm font-semibold text-gray-600 sm:hidden lg:inline">Admin</span>
         </a>
 
         <div class="hidden h-full flex-1 sm:flex">
             @foreach($links as [$route, $pattern, $label])
                 <a href="{{ route($route) }}" @if(request()->routeIs($pattern)) aria-current="page" @endif
-                   class="relative flex items-center whitespace-nowrap px-3 text-sm font-medium transition-colors lg:px-4 {{ request()->routeIs($pattern) ? 'bg-hura-400 text-gray-900' : 'text-gray-300 hover:text-white' }}">
+                   class="relative flex items-center whitespace-nowrap px-3 text-[13px] font-bold uppercase tracking-wider transition-colors lg:px-4 {{ request()->routeIs($pattern) ? 'text-court-600 after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:bg-court-600' : 'text-gray-900 hover:text-court-600' }}">
                     {{ $label }}
                 </a>
             @endforeach
@@ -26,12 +26,12 @@
 
         <div class="relative shrink-0" x-data="{ open: false }" @keydown.escape="open = false">
             <button type="button" @click="open = !open" :aria-expanded="open" class="flex items-center gap-3 rounded-md py-1 text-sm">
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-court-600 font-semibold">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-court-600 font-bold text-black">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
                 <span class="hidden font-medium md:block">{{ Auth::user()->name }}</span>
                 <span class="sr-only">Menu akun</span>
             </button>
             <div x-show="open" x-cloak style="display: none" @click.away="open = false" x-transition.opacity.duration.150ms
-                 class="absolute right-0 top-12 z-50 w-48 rounded-md border border-gray-200 bg-white py-1 text-gray-800 shadow-lg">
+                 class="absolute right-0 top-12 z-50 w-48 rounded-xl border border-gray-200 bg-panel py-1 text-gray-800 shadow-lg">
                 <a href="{{ route('profile.edit') }}" class="block px-4 py-3 text-sm hover:bg-gray-100">Profil</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -42,10 +42,10 @@
     </div>
 
     {{-- Phone tab bar --}}
-    <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 bg-gray-900 pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-gray-200 bg-black pb-[env(safe-area-inset-bottom)] sm:hidden">
         @foreach($links as [$route, $pattern, $label, $short, $icon])
             <a href="{{ route($route) }}" @if(request()->routeIs($pattern)) aria-current="page" @endif
-               class="flex flex-col items-center gap-1 border-t-4 py-2 text-xs font-medium {{ request()->routeIs($pattern) ? 'border-hura-400 text-hura-300' : 'border-gray-900 text-gray-300' }}">
+               class="flex flex-col items-center gap-1 border-t-2 py-2 text-xs font-medium {{ request()->routeIs($pattern) ? 'border-court-600 text-court-600' : 'border-transparent text-gray-600' }}">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                 {{ $short }}
             </a>

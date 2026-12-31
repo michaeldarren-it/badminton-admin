@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Periode Membership</h2>
-            <a href="{{ route('membership-periods.create') }}" class="inline-flex items-center justify-center px-4 py-2.5 bg-court-600 text-white rounded-md hover:bg-court-700 transition-colors text-sm font-medium">
+            <a href="{{ route('membership-periods.create') }}" class="inline-flex items-center justify-center px-4 py-2.5 bg-court-600 text-black rounded-md hover:bg-court-700 transition-colors text-sm font-medium">
                 Buat Periode
             </a>
         </div>
@@ -16,7 +16,7 @@
                 </div>
             @endif
 
-            <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div class="bg-panel rounded-lg border border-gray-200 overflow-hidden">
                 <div class="p-5 sm:p-6">
                     <div class="hidden sm:block overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
@@ -28,7 +28,7 @@
                                     <th class="px-4 py-3 text-right text-xs font-medium text-gray-500">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
+                            <tbody class="bg-panel divide-y divide-gray-200">
                                 @forelse($periods as $period)
                                     <tr>
                                         <td class="px-4 py-3 text-sm text-gray-900 font-medium">{{ $period->name }}</td>

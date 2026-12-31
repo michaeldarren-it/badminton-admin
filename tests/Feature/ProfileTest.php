@@ -29,7 +29,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
-                'email' => 'test@example.com',
+                'username' => 'admin.ace',
             ]);
 
         $response
@@ -39,26 +39,19 @@ class ProfileTest extends TestCase
         $user->refresh();
 
         $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        $this->assertSame('admin.ace', $user->username);
     }
 
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_username_must_be_simple_and_unique(): void
     {
+        $taken = User::factory()->create();
         $user = User::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => $user->email,
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        foreach (['', 'ab', 'nama saya', 'a@b.test', $taken->username] as $username) {
+            $this->actingAs($user)
+                ->patch('/profile', ['name' => 'Test User', 'username' => $username])
+                ->assertSessionHasErrors('username');
+        }
     }
 
     public function test_user_can_delete_their_account(): void

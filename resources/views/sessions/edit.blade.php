@@ -16,21 +16,21 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white rounded-md shadow-sm border border-gray-100">
+            <div class="bg-panel rounded-md shadow-sm border border-gray-100">
                 <form method="POST" action="{{ route('sessions.update', $session) }}">
                     @csrf
                     @method('PUT')
                     
                     <div class="p-6 border-b border-gray-100">
                         <h3 class="text-lg font-semibold text-gray-800 mb-1">Informasi Sesi</h3>
-                        <p class="text-sm text-gray-500">Edit detail sesi bermain komunitas PB Hura Hore</p>
+                        <p class="text-sm text-gray-500">Edit detail sesi bermain komunitas ACE</p>
                     </div>
 
                     <div class="p-6 space-y-6">
                         <!-- Session Date -->
                         <div>
                             <label for="session_date" class="block text-sm font-medium text-gray-700 mb-2">
-                                Tanggal Sesi <span class="text-hore-500">*</span>
+                                Tanggal Sesi <span class="text-danger-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -46,14 +46,14 @@
                                        required>
                             </div>
                             @error('session_date')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Location -->
                         <div>
                             <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
-                                Lokasi <span class="text-hore-500">*</span>
+                                Lokasi <span class="text-danger-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -66,19 +66,19 @@
                                        id="location"
                                        name="location" 
                                        value="{{ old('location', $session->location) }}"
-                                       placeholder="Contoh: Lapangan PB Hura Hore"
+                                       placeholder="Contoh: GOR Badminton"
                                        class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500"
                                        required>
                             </div>
                             @error('location')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Courts Count -->
                         <div>
                             <label for="courts_count" class="block text-sm font-medium text-gray-700 mb-2">
-                                Jumlah Lapangan <span class="text-hore-500">*</span>
+                                Jumlah Lapangan <span class="text-danger-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -96,7 +96,7 @@
                                        required>
                             </div>
                             @error('courts_count')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -120,14 +120,14 @@
                                        class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500">
                             </div>
                             @error('scoring_target')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Per Visit Fee -->
                         <div>
                             <label for="per_visit_fee" class="block text-sm font-medium text-gray-700 mb-2">
-                                Biaya Per Kunjungan <span class="text-hore-500">*</span>
+                                Biaya Per Kunjungan <span class="text-danger-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -145,7 +145,7 @@
                                        required>
                             </div>
                             @error('per_visit_fee')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -167,7 +167,7 @@
                                           class="pl-10 w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-court-500 focus:border-court-500">{{ old('notes', $session->notes) }}</textarea>
                             </div>
                             @error('notes')
-                                <p class="mt-2 text-sm text-hore-600">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-danger-600">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -225,7 +225,7 @@
                                                     @if($player->is_member)
                                                         <span class="px-1 py-0.5 text-xs rounded-full bg-court-100 text-court-800">Member</span>
                                                     @else
-                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-hura-100 text-hura-800">Non-Member</span>
+                                                        <span class="px-1 py-0.5 text-xs rounded-full bg-warn-100 text-warn-800">Non-Member</span>
                                                     @endif
                                                     @if($isCheckedIn)
                                                         <span class="ml-1 px-1 py-0.5 text-xs rounded-full bg-court-100 text-court-800">Checked-in</span>
@@ -261,7 +261,7 @@
                             Batal
                         </a>
                         <button type="submit" 
-                                class="px-6 py-2 bg-court-600 text-white rounded-lg hover:bg-court-700 transition-colors flex items-center">
+                                class="px-6 py-2 bg-court-600 text-black rounded-lg hover:bg-court-700 transition-colors flex items-center">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>

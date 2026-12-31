@@ -23,7 +23,7 @@
                 </div>
             @endif
             @if(session('error'))
-                <div class="p-4 bg-hore-50 border border-hore-200 text-hore-800 rounded-md text-sm flex items-center gap-2">
+                <div class="p-4 bg-danger-50 border border-danger-200 text-danger-800 rounded-md text-sm flex items-center gap-2">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     {{ session('error') }}
                 </div>
@@ -40,8 +40,8 @@
                     <x-court :match="$match">
                         <form action="{{ route('matches.update-score', $match) }}" method="POST" class="flex items-center gap-2">
                             @csrf
-                            <input type="number" name="team1_score" min="0" max="100" inputmode="numeric" placeholder="0" aria-label="Skor tim kuning" class="w-16 rounded-md border-b-4 border-b-hura-400 text-center font-display">
-                            <input type="number" name="team2_score" min="0" max="100" inputmode="numeric" placeholder="0" aria-label="Skor tim merah" class="w-16 rounded-md border-b-4 border-b-hore-500 text-center font-display">
+                            <input type="number" name="team1_score" min="0" max="100" inputmode="numeric" placeholder="0" aria-label="Skor tim mint" class="w-16 rounded-md border-b-4 border-b-court-500 text-center font-display">
+                            <input type="number" name="team2_score" min="0" max="100" inputmode="numeric" placeholder="0" aria-label="Skor tim putih" class="w-16 rounded-md border-b-4 border-b-gray-900 text-center font-display">
                             <button type="submit" class="btn btn-court">Selesai</button>
                         </form>
                         <div class="mt-2 flex items-center justify-between text-sm">
@@ -53,9 +53,9 @@
                         </div>
                     </x-court>
                 @empty
-                    <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white">
+                    <div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-panel">
                         <p class="flex justify-between px-4 py-3 text-sm"><span class="font-semibold">Lapangan {{ $courtNo }}</span><span class="text-xs leading-5 text-gray-500">Kosong</span></p>
-                        <div class="bg-gray-400"><x-court-lines class="block w-full" /></div>
+                        <div class="bg-gray-50"><x-court-lines class="block w-full" /></div>
                     </div>
                 @endforelse
                 @endforeach
@@ -113,7 +113,7 @@
                                 @endif
                             @endforeach
                         </select>
-                        <button type="submit" class="px-4 py-2 bg-court-600 text-white text-sm rounded-md hover:bg-court-700">Tambah</button>
+                        <button type="submit" class="px-4 py-2 bg-court-600 text-black text-sm rounded-md hover:bg-court-700">Tambah</button>
                         <button type="button" onclick="toggleAddPlayer()" class="px-3 py-2 border border-gray-300 text-sm rounded-md hover:bg-gray-100">Batal</button>
                     </form>
                 </div>
@@ -134,7 +134,7 @@
                         <div class="flex items-center gap-3 mb-3 pb-3 border-b border-gray-100">
                             <span class="text-xs text-gray-500">Pilih cepat:</span>
                             <button type="button" onclick="checkAll(true)" class="text-xs text-court-600 hover:underline">Semua hadir</button>
-                            <button type="button" onclick="checkAll(false)" class="text-xs text-hore-500 hover:underline">Reset semua</button>
+                            <button type="button" onclick="checkAll(false)" class="text-xs text-danger-500 hover:underline">Reset semua</button>
                         </div>
 
                         <div class="divide-y divide-gray-100">
@@ -156,7 +156,7 @@
                                             <span class="truncate text-sm font-semibold">{{ $att->player->name }}</span>
                                             <x-grade :grade="$att->player->grade" />
                                             @if($isPlaying)
-                                                <span class="shrink-0 rounded bg-court-600 px-2 text-xs font-medium leading-5 text-white">Bermain</span>
+                                                <span class="shrink-0 rounded bg-court-600 px-2 text-xs font-medium leading-5 text-black">Bermain</span>
                                             @endif
                                         </div>
                                         <div class="text-xs text-gray-400 mt-0.5">
@@ -172,7 +172,7 @@
                                         onsubmit="return confirm('Hapus {{ $att->player->name }} dari sesi?')">
                                         @csrf
                                         <input type="hidden" name="_method" value="DELETE">
-                                        <button type="submit" class="rounded p-2 text-gray-400 hover:bg-hore-50 hover:text-hore-600 transition-colors flex-shrink-0" title="Hapus dari sesi">
+                                        <button type="submit" class="rounded p-2 text-gray-400 hover:bg-danger-50 hover:text-danger-600 transition-colors flex-shrink-0" title="Hapus dari sesi">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                         </button>
                                     </form>
@@ -211,7 +211,7 @@
                     </div>
 
                     @if($arrivedCount < 4)
-                        <div class="p-3 bg-hura-50 border border-hura-200 rounded-md text-sm text-hura-800">
+                        <div class="p-3 bg-warn-50 border border-warn-200 rounded-md text-sm text-warn-800">
                             Butuh minimal 4 pemain yang sudah ditandai hadir untuk membuat rekomendasi.
                             Sekarang: <strong>{{ $arrivedCount }} hadir</strong>.
                         </div>
@@ -225,7 +225,7 @@
                             @php $arrivedAtts = $session->attendances->where('has_arrived', true); @endphp
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <p class="mb-2 border-b-4 border-hura-400 pb-1 text-sm font-semibold">Tim kuning</p>
+                                    <p class="mb-2 border-b-4 border-court-500 pb-1 text-sm font-semibold">Tim mint</p>
                                     <select name="team1_player1" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md mb-2">
                                         <option value="">Pemain 1...</option>
                                         @foreach($arrivedAtts as $a)<option value="{{ $a->player_id }}">{{ $a->player->name }} ({{ $a->player->grade }})</option>@endforeach
@@ -236,7 +236,7 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <p class="mb-2 border-b-4 border-hore-500 pb-1 text-sm font-semibold">Tim merah</p>
+                                    <p class="mb-2 border-b-4 border-gray-900 pb-1 text-sm font-semibold">Tim putih</p>
                                     <select name="team2_player1" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md mb-2">
                                         <option value="">Pemain 1...</option>
                                         @foreach($arrivedAtts as $a)<option value="{{ $a->player_id }}">{{ $a->player->name }} ({{ $a->player->grade }})</option>@endforeach
@@ -249,7 +249,7 @@
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
                                 @if($session->courts_count > 1)
-                                    <select name="court_no" required class="px-3 py-2 text-sm border border-gray-300 rounded-md bg-white">
+                                    <select name="court_no" required class="px-3 py-2 text-sm border border-gray-300 rounded-md bg-panel">
                                         @for($i=1; $i<=$session->courts_count; $i++)
                                             <option value="{{ $i }}">Lapangan {{ $i }}</option>
                                         @endfor
@@ -260,7 +260,7 @@
                                 @endif
                                 <div class="flex gap-2">
                                     <button type="button" onclick="toggleManualForm()" class="px-4 py-2 border border-gray-300 rounded-md text-sm hover:bg-gray-50">Batal</button>
-                                    <button type="submit" class="px-4 py-2 bg-court-600 text-white rounded-md text-sm hover:bg-court-700">Mulai</button>
+                                    <button type="submit" class="px-4 py-2 bg-court-600 text-black rounded-md text-sm hover:bg-court-700">Mulai</button>
                                 </div>
                             </div>
                         </form>
@@ -316,7 +316,7 @@
                                                             @php $pl = $pls->get($pi); @endphp
                                                             @if($pl)
                                                             <div class="flex items-center gap-2">
-                                                                <span class="h-4 w-4 shrink-0 rounded-full flex items-center justify-center {{ $teamNo==1 ? 'bg-hura-400' : 'bg-hore-500' }}" title="{{ $teamNo==1 ? 'Tim kuning' : 'Tim merah' }}"></span>
+                                                                <span class="h-4 w-4 shrink-0 rounded-full flex items-center justify-center {{ $teamNo==1 ? 'bg-court-500' : 'bg-gray-900' }}" title="{{ $teamNo==1 ? 'Tim mint' : 'Tim putih' }}"></span>
                                                                 <div>
                                                                     <div class="text-sm font-medium text-gray-800">{{ $pl->name }}</div>
                                                                     <div class="text-xs text-gray-500">{{ $pl->grade }} · {{ $pcs->get($pi) }}x</div>
@@ -339,7 +339,7 @@
                                                                 <input type="hidden" name="team2_player1" value="{{ $pair[1] ?? '' }}">
                                                                 <input type="hidden" name="team2_player2" value="{{ $pair[3] ?? '' }}">
                                                                 @if($session->courts_count > 1)
-                                                                    <select name="court_no" class="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-white">
+                                                                    <select name="court_no" class="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-panel">
                                                                         @for($i=1; $i<=$session->courts_count; $i++)
                                                                             <option value="{{ $i }}">Lapangan {{ $i }}</option>
                                                                         @endfor
@@ -362,7 +362,7 @@
                                                         @php $arrivedAtts2 = $session->attendances->where('has_arrived', true); @endphp
                                                         <div class="grid grid-cols-2 gap-3 mb-3">
                                                             <div>
-                                                                <p class="mb-1 border-b-4 border-hura-400 text-sm font-semibold">Tim kuning</p>
+                                                                <p class="mb-1 border-b-4 border-court-500 text-sm font-semibold">Tim mint</p>
                                                                 <select name="team1_player1" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded-lg mb-1">
                                                                     @foreach($arrivedAtts2 as $a)<option value="{{ $a->player_id }}" {{ $a->player_id==($pair[0]??0)?'selected':'' }}>{{ $a->player->name }}</option>@endforeach
                                                                 </select>
@@ -371,7 +371,7 @@
                                                                 </select>
                                                             </div>
                                                             <div>
-                                                                <p class="mb-1 border-b-4 border-hore-500 text-sm font-semibold">Tim merah</p>
+                                                                <p class="mb-1 border-b-4 border-gray-900 text-sm font-semibold">Tim putih</p>
                                                                 <select name="team2_player1" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded-lg mb-1">
                                                                     @foreach($arrivedAtts2 as $a)<option value="{{ $a->player_id }}" {{ $a->player_id==($pair[1]??0)?'selected':'' }}>{{ $a->player->name }}</option>@endforeach
                                                                 </select>
@@ -384,7 +384,7 @@
                                                             <button type="button" onclick="toggleEdit({{ $idx }})" class="text-xs text-gray-500 hover:text-gray-700">Batal</button>
                                                             <div class="flex flex-wrap items-center gap-2">
                                                                 @if($session->courts_count > 1)
-                                                                    <select name="court_no" class="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-white">
+                                                                    <select name="court_no" class="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-panel">
                                                                         @for($i=1;$i<=$session->courts_count;$i++)
                                                                             <option value="{{ $i }}">Lapangan {{ $i }}</option>
                                                                         @endfor
@@ -414,7 +414,7 @@
                                 @foreach($finished as $match)
                                     <li class="flex items-center gap-2">
                                         <x-score-line :match="$match" class="min-w-0 flex-1" />
-                                        <button type="submit" form="delete-match-{{ $match->id }}" class="rounded p-2 text-gray-400 hover:bg-hore-50 hover:text-hore-600" aria-label="Hapus pertandingan">
+                                        <button type="submit" form="delete-match-{{ $match->id }}" class="rounded p-2 text-gray-400 hover:bg-danger-50 hover:text-danger-600" aria-label="Hapus pertandingan">
                                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"/></svg>
                                         </button>
                                     </li>

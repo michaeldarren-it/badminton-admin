@@ -11,19 +11,19 @@
         <title>{{ config('app.name', 'Badminton Admin') }}</title>
 
         <!-- PWA -->
-        <meta name="theme-color" content="#121512">
+        <meta name="theme-color" content="#000000">
         <link rel="manifest" href="/manifest.webmanifest">
-        <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/icons/icon.svg">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="apple-touch-icon" href="/icons/ace-192.png">
 
         <!-- Fonts (falls back to system fonts offline) -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|graduate:400&display=swap" rel="stylesheet">
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|barlow-condensed:800&display=swap" rel="stylesheet">
 
         <!-- Local built assets (offline-friendly) -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-gray-100 text-gray-900">
+    <body class="font-sans antialiased bg-black text-gray-900">
         <div class="min-h-screen">
             @include('layouts.navigation')
 

@@ -1,14 +1,14 @@
 /* Simple offline-first-ish service worker for PWA shell.
    Note: does not cache POST requests. */
 
-const CACHE_NAME = 'badminton-admin-v1';
+const CACHE_NAME = 'ace-admin-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/dashboard',
   '/offline.html',
   '/manifest.webmanifest',
-  '/icons/icon.svg',
+  '/icons/ace-mark.png',
 ];
 
 self.addEventListener('install', (event) => {

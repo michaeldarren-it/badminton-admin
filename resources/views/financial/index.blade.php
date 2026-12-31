@@ -52,7 +52,7 @@
                     <div class="flex items-center">
                         <div>
                             <div class="text-sm font-medium text-gray-500">Total Pengeluaran</div>
-                            <div class="tabular mt-1 text-2xl font-semibold text-hore-600">
+                            <div class="tabular mt-1 text-2xl font-semibold text-danger-600">
                                 Rp {{ number_format($totalExpense, 0, ',', '.') }}
                             </div>
                         </div>
@@ -61,13 +61,13 @@
             </div>
 
             <!-- Filters and Actions -->
-            <div class="bg-white border border-gray-200 rounded-lg mb-6 overflow-hidden">
+            <div class="bg-panel border border-gray-200 rounded-lg mb-6 overflow-hidden">
                 <div class="p-5 sm:p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-medium text-gray-900">Transaksi Keuangan</h3>
                         <div class="flex space-x-2">
                             <a href="{{ route('financial.membership-payments') }}" 
-                               class="inline-flex items-center justify-center px-3 py-2 bg-gray-900 text-white rounded-md hover:bg-gray-700 text-sm font-medium">
+                               class="inline-flex items-center justify-center px-3 py-2 bg-gray-900 text-black rounded-md hover:bg-gray-700 text-sm font-medium">
                                 Pembayaran Member
                             </a>
                         </div>
@@ -100,7 +100,7 @@
                                    class="w-full rounded-md border-gray-200 shadow-sm focus:border-court-500 focus:ring-court-500 p-2.5 border">
                         </div>
                         <div class="md:col-span-4">
-                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2.5 bg-slate-900 text-white rounded-md hover:bg-slate-800 text-sm font-medium">
+                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2.5 bg-slate-900 text-black rounded-md hover:bg-slate-800 text-sm font-medium">
                                 Filter
                             </button>
                             <a href="{{ route('financial.index') }}" class="ml-2 inline-flex items-center justify-center px-4 py-2.5 border border-gray-200 rounded-md text-gray-700 hover:bg-gray-50 text-sm font-medium">
@@ -112,7 +112,7 @@
             </div>
 
             <!-- Transactions Table -->
-            <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <div class="bg-panel border border-gray-200 rounded-lg overflow-hidden">
                 <div class="sm:hidden">
                     <div class="divide-y divide-gray-100">
                         @forelse($transactions as $transaction)
@@ -120,7 +120,7 @@
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-2">
-                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full {{ $transaction->type == 'income' ? 'bg-court-100 text-court-800' : 'bg-hore-100 text-hore-800' }}">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full {{ $transaction->type == 'income' ? 'bg-court-100 text-court-800' : 'bg-danger-100 text-danger-800' }}">
                                                 {{ $transaction->type == 'income' ? 'Pemasukan' : 'Pengeluaran' }}
                                             </span>
                                             <span class="text-xs text-gray-500">{{ $transaction->txn_date->format('d M Y') }}</span>
@@ -136,7 +136,7 @@
                                         @endif
                                     </div>
                                     <div class="shrink-0 text-right">
-                                        <div class="text-sm font-bold {{ $transaction->type == 'income' ? 'text-court-600' : 'text-hore-600' }}">
+                                        <div class="text-sm font-bold {{ $transaction->type == 'income' ? 'text-court-600' : 'text-danger-600' }}">
                                             Rp {{ number_format($transaction->amount, 0, ',', '.') }}
                                         </div>
                                     </div>
@@ -174,7 +174,7 @@
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody class="bg-panel divide-y divide-gray-200">
                             @forelse($transactions as $transaction)
                                 <tr>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -182,7 +182,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                            {{ $transaction->type == 'income' ? 'bg-court-100 text-court-800' : 'bg-hore-100 text-hore-800' }}">
+                                            {{ $transaction->type == 'income' ? 'bg-court-100 text-court-800' : 'bg-danger-100 text-danger-800' }}">
                                             {{ $transaction->type == 'income' ? 'Pemasukan' : 'Pengeluaran' }}
                                         </span>
                                     </td>
@@ -190,7 +190,7 @@
                                         {{ $transaction->category }}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium 
-                                        {{ $transaction->type == 'income' ? 'text-court-600' : 'text-hore-600' }}">
+                                        {{ $transaction->type == 'income' ? 'text-court-600' : 'text-danger-600' }}">
                                         Rp {{ number_format($transaction->amount, 0, ',', '.') }}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">

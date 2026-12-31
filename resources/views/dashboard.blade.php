@@ -4,61 +4,61 @@
 <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
     {{-- Today's session --}}
-    <section class="overflow-hidden rounded-lg bg-court-700 text-white">
+    <section class="relative isolate overflow-hidden rounded-xl border border-gray-200 bg-panel">
+        <img src="{{ asset('icons/ace-mark.png') }}" alt="" width="609" height="640" class="pointer-events-none absolute -right-10 -top-16 -z-10 h-[26rem] w-auto max-w-none opacity-[.06]">
         @if($activeSession)
             <div class="flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8">
                 <div>
-                    <p class="text-sm text-court-100">Sesi hari ini, {{ $activeSession->session_date->format('d M Y') }}</p>
-                    <h1 class="mt-1 font-display text-3xl sm:text-4xl">{{ $activeSession->location }}</h1>
-                    <p class="mt-2 text-sm text-court-100">{{ $activeSession->attendances->where('has_arrived', true)->count() }} dari {{ $activeSession->attendances->count() }} pemain hadir, {{ $liveMatches->count() }} dari {{ $activeSession->courts_count }} lapangan terpakai</p>
+                    <p class="text-sm text-gray-600">Sesi hari ini, {{ $activeSession->session_date->format('d M Y') }}</p>
+                    <h1 class="mt-1 font-display text-4xl sm:text-6xl">{{ $activeSession->location }}</h1>
+                    <p class="mt-2 text-sm text-gray-600">{{ $activeSession->attendances->where('has_arrived', true)->count() }} dari {{ $activeSession->attendances->count() }} pemain hadir, {{ $liveMatches->count() }} dari {{ $activeSession->courts_count }} lapangan terpakai</p>
                 </div>
-                <a href="{{ route('sessions.show', $activeSession) }}" class="btn bg-hura-400 text-gray-900 hover:bg-hura-300">Kelola sesi</a>
+                <a href="{{ route('sessions.show', $activeSession) }}" class="btn btn-court">Kelola sesi</a>
             </div>
             @if($liveMatches->count())
                 <div class="grid gap-4 px-5 pb-5 sm:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))] sm:px-8 sm:pb-8">
                     @foreach($liveMatches as $match)
-                        <x-court :match="$match" class="border-0" />
+                        <x-court :match="$match" />
                     @endforeach
                 </div>
             @endif
         @else
             <div class="relative overflow-hidden p-5 sm:p-8">
-                <x-court-lines class="absolute -right-24 top-1/2 hidden w-[44rem] -translate-y-1/2 -rotate-6 opacity-60 md:block" />
                 <div class="relative max-w-md">
-                    <h1 class="font-display text-3xl sm:text-4xl">Belum ada sesi hari ini</h1>
-                    <p class="mt-3 text-court-100">
+                    <h1 class="font-display text-4xl sm:text-6xl">Belum ada sesi hari ini</h1>
+                    <p class="mt-3 text-gray-600">
                         @if($upcomingSessions->count())
                             Sesi berikutnya {{ $upcomingSessions->first()->session_date->format('d M Y') }} di {{ $upcomingSessions->first()->location }}.
                         @else
                             Buat sesi, daftarkan pemain, lalu bagi mereka ke lapangan.
                         @endif
                     </p>
-                    <a href="{{ route('sessions.create') }}" class="btn mt-6 bg-hura-400 text-gray-900 hover:bg-hura-300">Buat sesi</a>
+                    <a href="{{ route('sessions.create') }}" class="btn btn-court mt-6">Buat sesi</a>
                 </div>
             </div>
         @endif
     </section>
 
     {{-- Totals --}}
-    <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-gray-200 bg-gray-200 lg:grid-cols-4">
-        <div class="bg-white p-4 sm:p-5">
+    <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 lg:grid-cols-4">
+        <div class="bg-panel p-4 sm:p-5">
             <dt class="text-sm text-gray-600">Pemain aktif</dt>
-            <dd class="tabular mt-1 text-2xl font-semibold">{{ $totalPlayers }}</dd>
+            <dd class="tabular mt-1 font-display text-3xl">{{ $totalPlayers }}</dd>
             <dd class="mt-1 text-xs text-gray-500">{{ $totalMembers }} member, {{ $totalNonMembers }} non-member</dd>
         </div>
-        <div class="bg-white p-4 sm:p-5">
+        <div class="bg-panel p-4 sm:p-5">
             <dt class="text-sm text-gray-600">Sesi</dt>
-            <dd class="tabular mt-1 text-2xl font-semibold">{{ $totalSessions }}</dd>
+            <dd class="tabular mt-1 font-display text-3xl">{{ $totalSessions }}</dd>
             <dd class="mt-1 text-xs text-gray-500">Sejak awal</dd>
         </div>
-        <div class="bg-white p-4 sm:p-5">
+        <div class="bg-panel p-4 sm:p-5">
             <dt class="text-sm text-gray-600">Pertandingan</dt>
-            <dd class="tabular mt-1 text-2xl font-semibold">{{ $totalMatches }}</dd>
+            <dd class="tabular mt-1 font-display text-3xl">{{ $totalMatches }}</dd>
             <dd class="mt-1 text-xs text-gray-500">{{ $todayMatches }} hari ini</dd>
         </div>
-        <div class="bg-white p-4 sm:p-5">
+        <div class="bg-panel p-4 sm:p-5">
             <dt class="text-sm text-gray-600">Pendapatan bersih</dt>
-            <dd class="tabular mt-1 text-2xl font-semibold">Rp {{ number_format($netIncome, 0, ',', '.') }}</dd>
+            <dd class="tabular mt-1 font-display text-3xl normal-case">Rp {{ number_format($netIncome, 0, ',', '.') }}</dd>
             <dd class="mt-1 text-xs text-gray-500">Rp {{ number_format($todayIncome, 0, ',', '.') }} masuk hari ini</dd>
         </div>
     </dl>

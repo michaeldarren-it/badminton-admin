@@ -17,7 +17,7 @@
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Player Info Card -->
-            <div class="bg-white rounded-lg border border-gray-200 p-5 sm:p-6 mb-6">
+            <div class="bg-panel rounded-lg border border-gray-200 p-5 sm:p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex items-center">
                         <div>
@@ -41,7 +41,7 @@
                                         Aktif
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-hore-100 text-hore-800">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-danger-100 text-danger-800">
                                         Tidak Aktif
                                     </span>
                                 @endif
@@ -50,7 +50,7 @@
                     </div>
                     <div class="flex space-x-2">
                         <a href="{{ route('players.edit', $player) }}" 
-                           class="inline-flex items-center justify-center px-4 py-2.5 bg-court-600 text-white rounded-md hover:bg-court-700 transition-colors text-sm font-medium">
+                           class="inline-flex items-center justify-center px-4 py-2.5 bg-court-600 text-black rounded-md hover:bg-court-700 transition-colors text-sm font-medium">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                             </svg>
@@ -113,7 +113,7 @@
             </div>
 
             <!-- Tabs Navigation -->
-            <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div class="bg-panel rounded-lg border border-gray-200 overflow-hidden">
                 <div class="border-b border-gray-100">
                     <nav class="flex -mb-px">
                         <button onclick="showTab('sessions')" id="sessions-tab" 
@@ -155,7 +155,7 @@
                                                     Sudah Bayar
                                                 </span>
                                             @else
-                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-hura-100 text-hura-800">
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-warn-100 text-warn-800">
                                                     Belum Bayar
                                                 </span>
                                             @endif
@@ -196,7 +196,7 @@
                                                         Menang
                                                     </span>
                                                 @else
-                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-hore-100 text-hore-800">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-danger-100 text-danger-800">
                                                         Kalah
                                                     </span>
                                                 @endif
@@ -238,7 +238,7 @@
                                             @if($transaction->type === 'income')
                                                 <p class="text-sm font-medium text-court-600">+Rp {{ number_format($transaction->amount, 0, ',', '.') }}</p>
                                             @else
-                                                <p class="text-sm font-medium text-hore-600">-Rp {{ number_format($transaction->amount, 0, ',', '.') }}</p>
+                                                <p class="text-sm font-medium text-danger-600">-Rp {{ number_format($transaction->amount, 0, ',', '.') }}</p>
                                             @endif
                                         </div>
                                     </div>

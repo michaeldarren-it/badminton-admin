@@ -5,12 +5,12 @@
 
     <div class="py-6">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-lg border border-gray-200 p-6">
+            <div class="bg-panel rounded-lg border border-gray-200 p-6">
                 <form action="{{ route('sessions.store') }}" method="POST">
                     @csrf
 
                     @if($errors->any())
-                        <div class="mb-4 p-4 bg-hore-50 border border-hore-200 text-hore-700 rounded-md text-sm">
+                        <div class="mb-4 p-4 bg-danger-50 border border-danger-200 text-danger-700 rounded-md text-sm">
                             <ul class="list-disc list-inside space-y-1">
                                 @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
                             </ul>
@@ -20,22 +20,22 @@
                     {{-- Session details --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal <span class="text-hore-500">*</span></label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal <span class="text-danger-500">*</span></label>
                             <input type="date" name="session_date" value="{{ old('session_date', now()->format('Y-m-d')) }}"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-court-500 focus:border-court-500" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi <span class="text-hore-500">*</span></label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi <span class="text-danger-500">*</span></label>
                             <input type="text" name="location" value="{{ old('location') }}" placeholder="GOR Badminton ABC"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-court-500 focus:border-court-500" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Lapangan <span class="text-hore-500">*</span></label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Lapangan <span class="text-danger-500">*</span></label>
                             <input type="number" name="courts_count" value="{{ old('courts_count', 2) }}" min="1"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-court-500 focus:border-court-500" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Biaya Non-Member (Rp) <span class="text-hore-500">*</span></label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Biaya Non-Member (Rp) <span class="text-danger-500">*</span></label>
                             <input type="number" name="per_visit_fee" value="{{ old('per_visit_fee', 20000) }}" min="0" step="1000"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-court-500 focus:border-court-500" required>
                         </div>
@@ -87,13 +87,13 @@
                         @if($nonMembers->count())
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-sm font-medium text-hura-700">Non-Member ({{ $nonMembers->count() }})</span>
-                                <button type="button" onclick="toggleAll('nonmember')" class="text-xs text-hura-500 hover:text-hura-700">Pilih Semua</button>
+                                <span class="text-sm font-medium text-warn-700">Non-Member ({{ $nonMembers->count() }})</span>
+                                <button type="button" onclick="toggleAll('nonmember')" class="text-xs text-warn-500 hover:text-warn-700">Pilih Semua</button>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                                 @foreach($nonMembers as $p)
-                                <label class="nonmember-label flex items-center gap-2 p-2.5 rounded-md border border-gray-200 cursor-pointer hover:border-hura-400 hover:bg-hura-50 transition-colors has-[:checked]:border-hura-500 has-[:checked]:bg-hura-50">
-                                    <input type="checkbox" name="player_ids[]" value="{{ $p->id }}" class="nonmember-cb rounded text-hura-500"
+                                <label class="nonmember-label flex items-center gap-2 p-2.5 rounded-md border border-gray-200 cursor-pointer hover:border-warn-400 hover:bg-warn-50 transition-colors has-[:checked]:border-warn-500 has-[:checked]:bg-warn-50">
+                                    <input type="checkbox" name="player_ids[]" value="{{ $p->id }}" class="nonmember-cb rounded text-warn-500"
                                         {{ in_array($p->id, old('player_ids', [])) ? 'checked' : '' }}>
                                     <div class="min-w-0">
                                         <div class="text-xs font-medium text-gray-800 truncate">{{ $p->name }}</div>
@@ -116,7 +116,7 @@
 
                     <div class="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-5">
                         <a href="{{ route('sessions.index') }}" class="px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">Batal</a>
-                        <button type="submit" class="px-5 py-2 bg-court-600 text-white rounded-md text-sm font-medium hover:bg-court-700">Buat Sesi</button>
+                        <button type="submit" class="px-5 py-2 bg-court-600 text-black rounded-md text-sm font-medium hover:bg-court-700">Buat Sesi</button>
                     </div>
                 </form>
             </div>

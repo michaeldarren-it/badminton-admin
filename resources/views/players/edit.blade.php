@@ -7,14 +7,14 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-panel overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
                     <form action="{{ route('players.update', $player) }}" method="POST">
                         @csrf
                         @method('PATCH')
 
                         @if ($errors->any())
-                            <div class="mb-4 p-4 bg-hore-100 border border-hore-400 text-hore-700 rounded">
+                            <div class="mb-4 p-4 bg-danger-100 border border-danger-400 text-danger-700 rounded">
                                 <ul class="list-disc list-inside">
                                     @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>
@@ -26,7 +26,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="md:col-span-2">
                                 <label for="name" class="block text-sm font-medium text-gray-700">
-                                    Nama Pemain <span class="text-hore-500">*</span>
+                                    Nama Pemain <span class="text-danger-500">*</span>
                                 </label>
                                 <input type="text" 
                                        id="name" 
@@ -50,7 +50,7 @@
 
                             <div>
                                 <label for="grade" class="block text-sm font-medium text-gray-700">
-                                    Grade <span class="text-hore-500">*</span>
+                                    Grade <span class="text-danger-500">*</span>
                                 </label>
                                 <select id="grade" 
                                         name="grade" 
@@ -91,11 +91,11 @@
 
                         <div class="mt-6 flex justify-end space-x-3">
                             <a href="{{ route('players.index') }}" 
-                               class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500">
+                               class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-panel hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500">
                                 Batal
                             </a>
                             <button type="submit" 
-                                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-court-600 hover:bg-court-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500">
+                                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-court-600 hover:bg-court-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court-500">
                                 Update
                             </button>
                         </div>
@@ -105,14 +105,14 @@
                     <div class="mt-6 pt-6 border-t border-gray-200">
                         <div class="flex justify-between items-center">
                             <div>
-                                <h3 class="text-sm font-medium text-hore-600">Zone Berbahaya</h3>
+                                <h3 class="text-sm font-medium text-danger-600">Zone Berbahaya</h3>
                                 <p class="text-xs text-gray-500 mt-1">Hapus pemain akan menghapus semua data terkait</p>
                             </div>
                             <form action="{{ route('players.destroy', $player) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data pemain ini? Tindakan ini tidak dapat dibatalkan.')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" 
-                                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-hore-600 hover:bg-hore-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hore-500">
+                                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-danger-600 hover:bg-danger-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-danger-500">
                                     Hapus Pemain
                                 </button>
                             </form>

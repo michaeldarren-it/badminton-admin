@@ -1,0 +1,16 @@
+.env
+.env.*
+/.git
+/.idea
+/.vscode
+/docs
+/graphify-out
+/node_modules
+/tests
+/vendor
+/public/hot
+/public/FINAL LOGO PB HURA HORE-01.jpg.jpeg
+/storage/*.key
+/storage/logs
+/storage/framework
+*.sql

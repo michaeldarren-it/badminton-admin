@@ -15,7 +15,7 @@ class RegistrationTest extends TestCase
 
         $this->post('/register', [
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'username' => 'test',
             'password' => 'password',
             'password_confirmation' => 'password',
         ])->assertNotFound();
